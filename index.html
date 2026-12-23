@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un pequeño mundo para ti ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --pink: #d9829b;
+  --dark-pink: #a94e6c;
+  --light-pink: #fce9ee;
+  --cream: #fff9f6;
+  --wine: #69394c;
+  --text: #704b57;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* PANTALLA DE BIENVENIDA */
+
+#welcome {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at top left, #f9dce5, transparent 45%),
+    linear-gradient(135deg, #fff8f5, #fce8ed);
+}
+
+.quiz-card {
+  width: 100%;
+  max-width: 530px;
+  padding: 42px 30px;
+  background: rgba(255,255,255,.85);
+  border: 1px solid #f4d8e0;
+  border-radius: 27px;
+  box-shadow: 0 20px 60px #9b58751c;
+  text-align: center;
+}
+
+.quiz-heart {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.quiz-card h1 {
+  font-size: 34px;
+  margin-bottom: 12px;
+  color: var(--wine);
+}
+
+.quiz-card > p {
+  line-height: 1.7;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.question {
+  text-align: left;
+  margin: 22px 0;
+}
+
+.question label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 9px;
+  font-size: 14px;
+}
+
+.question small {
+  display: block;
+  color: #bd8294;
+  margin-bottom: 8px;
+}
+
+.question input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ebced7;
+  border-radius: 12px;
+  background: #fffafb;
+  outline: none;
+  font-size: 15px;
+  color: var(--wine);
+}
+
+.question input:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px #d9829b20;
+}
+
+.main-button {
+  background: var(--dark-pink);
+  color: white;
+  border: none;
+  padding: 14px 27px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: .3s;
+}
+
+.main-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #a94e6c35;
+}
+
+#quizMessage {
+  min-height: 22px;
+  margin-top: 15px;
+  color: var(--dark-pink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* MUNDO SECRETO */
+
+#world {
+  animation: fadeIn 1s ease;
+}
+
+.hero {
+  min-height: 680px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 70px 20px;
+  overflow: hidden;
+  background:
+    linear-gradient(#3f263b80, #3f263b80),
+    url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+  color: white;
+}
+
+.hero-content {
+  max-width: 800px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-small {
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(43px, 8vw, 85px);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+.hero p {
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 550px;
+  margin: auto;
+}
+
+.hero-heart {
+  font-size: 35px;
+  margin-top: 25px;
+  animation: heartbeat 1.5s infinite;
+}
+
+.section {
+  max-width: 1050px;
+  padding: 90px 22px;
+  margin: auto;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading span {
+  color: var(--pink);
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.section-heading h2 {
+  font-size: clamp(29px, 5vw, 43px);
+  margin-top: 12px;
+  color: var(--wine);
+}
+
+.section-heading p {
+  margin-top: 13px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* CARTITAS */
+
+.letters-section {
+  background: #fff4f5;
+}
+
+.letters-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.letter-card {
+  background: white;
+  border: 1px solid #f0d9df;
+  padding: 28px 15px;
+  border-radius: 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 7px 25px #874b5c0a;
+}
+
+.letter-card:hover {
+  transform: translateY(-7px) rotate(-1deg);
+  box-shadow: 0 12px 30px #874b5c18;
+}
+
+.letter-card .emoji {
+  font-size: 39px;
+  margin-bottom: 13px;
+}
+
+.letter-card h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+  color: var(--wine);
+}
+
+.letter-card p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* MODAL */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #281621b8;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 480px;
+  background: #fffaf8;
+  padding: 40px 30px;
+  border-radius: 22px;
+  text-align: center;
+  position: relative;
+  animation: appear .35s ease;
+}
+
+.modal-content .modal-emoji {
+  font-size: 43px;
+  margin-bottom: 15px;
+}
+
+.modal-content h2 {
+  color: var(--wine);
+  margin-bottom: 18px;
+  font-size: 29px;
+}
+
+.modal-content p {
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.close-modal {
+  position: absolute;
+  top: 13px;
+  right: 18px;
+  border: none;
+  background: none;
+  font-size: 26px;
+  color: #a36a7d;
+  cursor: pointer;
+}
+
+/* HISTORIA */
+
+.timeline {
+  max-width: 650px;
+  margin: auto;
+  position: relative;
+}
+
+.timeline-item {
+  background: white;
+  border: 1px solid #f0dce2;
+  padding: 25px;
+  border-radius: 17px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 25px #69394c09;
+}
+
+.timeline-date {
+  color: var(--dark-pink);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.timeline-item h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: var(--wine);
+}
+
+.timeline-item p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* RAZONES */
+
+.reasons-preview {
+  background: #fff4f5;
+}
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.preview-item {
+  background: white;
+  padding: 22px 15px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid #f1dce2;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.preview-item span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+/* ÚLTIMA CARTA */
+
+.final-love-letter {
+  text-align: center;
+  padding: 90px 20px;
+  max-width: 950px;
+  margin: auto;
+}
+
+.final-envelope {
+  font-size: 65px;
+  margin-bottom: 15px;
+  animation: heartbeat 1.5s infinite;
+}
+
+.final-subtitle {
+  letter-spacing: 4px;
+  font-size: 11px;
+  color: #bd7189;
+  font-weight: bold;
+}
+
+.final-love-letter > h2 {
+  font-size: clamp(30px, 5vw, 44px);
+  margin: 15px 0;
+  color: var(--wine);
+}
+
+.final-intro {
+  line-height: 1.9;
+  max-width: 530px;
+  margin: 15px auto 25px;
+  font-size: 14px;
+}
+
+#openReasons {
+  background: var(--dark-pink);
+  color: white;
+  border: none;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#openReasons:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #b85f7b44;
+}
+
+.reasons-letter {
+  background: #fff9f8;
+  border: 1px solid #efd5db;
+  border-radius: 22px;
+  padding: 35px 25px;
+  margin-top: 40px;
+  box-shadow: 0 10px 35px #00000012;
+  animation: appear .7s ease;
+}
+
+.reasons-letter > h2 {
+  font-size: 32px;
+  color: var(--wine);
+}
+
+.letter-message {
+  line-height: 1.9;
+  margin: 20px auto 30px;
+  max-width: 600px;
+  font-size: 14px;
+}
+
+.reasons-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  text-align: left;
+}
+
+.reason-item {
+  background: white;
+  border: 1px solid #f0dce1;
+  border-radius: 12px;
+  padding: 14px;
+  line-height: 1.6;
+  font-size: 13px;
+  color: #714454;
+  transition: .2s;
+}
+
+.reason-item:hover {
+  transform: translateY(-3px);
+  border-color: #d9829b;
+}
+
+.reason-item span {
+  color: #c16c87;
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+.final-message {
+  margin-top: 45px;
+  padding: 30px 18px;
+  background: #fbecef;
+  border-radius: 18px;
+  line-height: 1.9;
+}
+
+.final-message > span {
+  font-size: 38px;
+}
+
+.final-message h2 {
+  font-size: 25px;
+  margin: 12px 0;
+  color: var(--wine);
+}
+
+.final-message p {
+  font-size: 14px;
+}
+
+.final-message h3 {
+  color: var(--dark-pink);
+  margin-top: 20px;
+  font-size: 27px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+  text-align: center;
+  padding: 35px 20px;
+  background: #f8e5e9;
+  color: #986477;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* CORAZONES FLOTANTES */
+
+.floating-heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  z-index: 200;
+  animation: floatUp linear forwards;
+  opacity: .75;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.13); }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ADAPTACIÓN A CELULAR */
+
+@media (max-width: 750px) {
+  .letters-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .preview-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero {
+    min-height: 590px;
+  }
+}
+
+@media (max-width: 500px) {
+  .quiz-card {
+    padding: 32px 20px;
+  }
+
+  .quiz-card h1 {
+    font-size: 29px;
+  }
+
+  .letters-grid {
+    gap: 11px;
+  }
+
+  .letter-card {
+    padding: 22px 10px;
+  }
+
+  .preview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reasons-list {
+    grid-template-columns: 1fr;
+  }
+
+  .reasons-letter {
+    padding: 28px 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BIENVENIDA Y PREGUNTAS -->
+
+<section id="welcome">
+  <div class="quiz-card">
+    <div class="quiz-heart">💗</div>
+
+    <h1>Un pequeño mundo para ti</h1>
+
+    <p>
+      Antes de entrar, tienes que demostrar que
+      conoces nuestra pequeña historia.
+      Contesta estas tres preguntitas. ❤️
+    </p>
+
+    <div class="question">
+      <label>1. ¿En qué fecha nos conocimos?</label>
+      <input id="answer1" placeholder="Escribe la fecha..." autocomplete="off">
+    </div>
+
+    <div class="question">
+      <label>2. Lo que más me gusta de ti es...</label>
+      <small>Pista: Cuatro letras 💗</small>
+      <input id="answer2" placeholder="Escribe tu respuesta..." autocomplete="off">
+    </div>
+
+    <div class="question">
+      <label>3. ¿Cuándo nos hicimos novios por última vez?</label>
+      <input id="answer3" placeholder="Escribe la fecha..." autocomplete="off">
+    </div>
+
+    <button class="main-button" onclick="checkAnswers()">
+      Entrar a nuestro mundo ❤️
+    </button>
+
+    <div id="quizMessage"></div>
+  </div>
+</section>
+
+
+<!-- MUNDO SECRETO -->
+
+<main id="world" class="hidden">
+
+  <!-- PORTADA -->
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-small">UN LUGAR HECHO PARA TI</div>
+
+      <h1>Bienvenida a nuestro pequeño mundo</h1>
+
+      <p>
+        Hice este lugar pensando en ti, en nosotros
+        y en todos esos pequeños momentos que hacen
+        que nuestra historia sea tan especial.
+        Espero que te guste tanto como tú me gustas a mí.
+      </p>
+
+      <div class="hero-heart">♡</div>
+    </div>
+  </header>
+
+
+  <!-- CARTITAS -->
+
+  <section class="section letters-section">
+    <div class="section-heading">
+      <span>PEQUEÑOS DETALLES</span>
+      <h2>Cartitas para ti 💌</h2>
+      <p>
+        Hay algunas cositas que quiero decirte.
+        Toca cada cartita para verlas.
+      </p>
+    </div>
+
+    <div class="letters-grid">
+
+      <div class="letter-card" onclick="openLetter(0)">
+        <div class="emoji">💗</div>
+        <h3>Para ti</h3>
+        <p>Unas palabras que salen de mi corazón.</p>
+      </div>
+
+      <div class="letter-card" onclick="openLetter(1)">
+        <div class="emoji">🌷</div>
+        <h3>Mi persona favorita<h3>
+        <p>Algo que quiero que nunca olvides.</p>
+      </div>
+
+      <div class="letter-card" onclick="openLetter(2)">
+        <div class="emoji">🧸</div>
+        <h3>Un confidente</h3>
+        <p>Por si algún día necesitas uno.</p>
+      </div>
+
+      <div class="letter-card" onclick="openLetter(3)">
+        <div class="emoji">✨</div>
+        <h3>Un futuro</h3>
+        <p>Algo bonito que sueño contigo.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- HISTORIA -->
+
+  <section class="section">
+    <div class="section-heading">
+      <span>EL COMIENZO DE NOSOTROS</span>
+      <h2>Nuestra pequeña historia</h2>
+      <p>
+        Dos fechas que guardo con muchísimo amor.
+      </p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">07 · 05</div>
+        <h3>El día que nos conocimos</h3>
+        <p>
+          Ese día comenzó una historia que con el tiempo
+          se convertiría en algo muy especial para mí.
+          Qué hermoso es coincidir contigo.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">27 · 10</div>
+        <h3>Una nueva oportunidad para nosotros</h3>
+        <p>
+          Una fecha que también forma parte de nuestra
+          historia y que quiero seguir recordando.
+          Me alegra que nuestros caminos sigan juntos.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- RAZONES PEQUEÑAS -->
+
+  <section class="section reasons-preview">
+    <div class="section-heading">
+      <span>UN POQUITO DE LO MUCHO QUE ME FASCINAS</span>
+      <h2>Algunas cositas que amo de ti</h2>
+      <p>
+        Aunque podría pasarme horas hablando de todo
+        lo que me encanta de ti...
+      </p>
+    </div>
+
+    <div class="preview-grid">
+      <div class="preview-item">
+        <span>👀</span>
+        Tu mirada tan bonita.
+      </div>
+
+      <div class="preview-item">
+        <span>🥹</span>
+        Tu sonrisa que me alegra.
+      </div>
+
+      <div class="preview-item">
+        <span>💗</span>
+        Tu forma de amarme.
+      </div>
+
+      <div class="preview-item">
+        <span>🌷</span>
+        Tu manera de ser.
+      </div>
+
+      <div class="preview-item">
+        <span>🫶</span>
+        Los momentos a tu lado.
+      </div>
+
+      <div class="preview-item">
+        <span>✨</span>
+        Simplemente tú.
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ÚLTIMO SECRETO: 100 RAZONES -->
+
+  <section class="final-love-letter" id="lastSecret">
+
+    <div class="final-envelope">💌</div>
+
+    <p class="final-subtitle">UN ÚLTIMO SECRETITO...</p>
+
+    <h2>100 razones por las que te amo</h2>
+
+    <p class="final-intro">
+      Quería dejarte algo especial para el final.
+      Porque si hay algo que jamas me cansare de hacer,
+      sera recordarte lo mucho que te amo.
+    </p>
+
+    <button id="openReasons">
+      Abrir tu ultimo detalle ❤️
+    </button>
+
+    <div id="reasonsLetter" class="reasons-letter hidden">
+
+      <h2>Para la niña más bonita...</h2>
+
+      <p class="letter-message">
+        No sabía cómo explicarte todo lo que siento por ti,
+        así que decidí escribirte 100 razones.
+        Cada una tiene un pedacito de lo mucho que significas
+        para mí. Y aunque son 100, créeme que existen
+        muchísimas más. ❤️
+      </p>
+
+      <div id="reasonsList" class="reasons-list"></div>
+
+      <div class="final-message">
+        <span>❤️</span>
+
+        <h2>Y si algún día olvidas cuánto te amo...</h2>
+
+        <p>
+          Vuelve aquí. Siempre encontrarás 100 razones
+          para recordarlo. Y aun así, me faltarían
+          infinitas más para explicarte lo mucho que
+          significas para mí.
+        </p>
+
+        <h3>Te amo. ❤️</h3>
+
+        <p>
+          Gracias por existir y por formar parte de mi vida.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <footer>
+    Hecho con muchísimo amor, especialmente para ti. ❤️
+    <br>
+    En mi corazon, siempre tendrás un lugar.
+  </footer>
+
+</main>
+
+
+<!-- VENTANA DE LAS CARTITAS -->
+
+<div id="letterModal" class="modal hidden">
+  <div class="modal-content">
+
+    <button class="close-modal" onclick="closeLetter()">×</button>
+
+    <div class="modal-emoji" id="modalEmoji">💗</div>
+
+    <h2 id="modalTitle">Para ti</h2>
+
+    <p id="modalText"></p>
+
+  </div>
+</div>
+
+
+<script>
+
+/* PREGUNTAS SECRETAS */
+
+function normalize(value) {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s/g, "")
+    .trim();
+}
+
+function checkAnswers() {
+
+  const a1 = normalize(document.getElementById("answer1").value);
+  const a2 = normalize(document.getElementById("answer2").value);
+  const a3 = normalize(document.getElementById("answer3").value);
+
+  const message = document.getElementById("quizMessage");
+
+  if (a1 === "0705" && a2 === "ojos" && a3 === "2710") {
+
+    message.textContent = "¡Lo lograste! Bienvenida a nuestro mundo. ❤️";
+
+    setTimeout(() => {
+      document.getElementById("welcome").classList.add("hidden");
+      document.getElementById("world").classList.remove("hidden");
+      window.scrollTo(0, 0);
+    }, 900);
+
+  } else {
+
+    message.textContent =
+      "Mmm... algo no está bien. Inténtalo otra vez, mi niña. 💗";
+
+  }
+}
+
+
+/* CARTITAS */
+
+const letters = [
+  {
+    emoji: "💗",
+    title: "Para ti",
+    text: "Quiero que sepas lo importante que eres para mí. Me encanta tenerte en mi vida y poder compartir contigo tantos momentos. No sabes lo feliz que me hace tenerte a mi lado. Nunca dudes de lo mucho que te quiero."
+  },
+  {
+    emoji: "🌷",
+    title: "Mi favorita",
+    text: "Entre tantas personas que existen en este mundo, tú tienes algo que te hace única. Me encanta tu forma de ser, tu sonrisa, tu mirada y hasta esos pequeños detalles que quizá tú ni siquiera notas. Para mí eres alguien increíble."
+  },
+  {
+    emoji: "🧸",
+    title: "Un abrazo para ti",
+    text: "Si algún día tienes un día difícil, recuerda que aquí tienes a alguien que quiere verte bien, escucharte y abrazarte. No tienes que poder con todo siempre. Quiero acompañarte tanto en los días bonitos como en los complicados."
+  },
+  {
+    emoji: "✨",
+    title: "Un deseo",
+    text: "Deseo que podamos seguir creando recuerdos, riéndonos de tonterías, conociéndonos cada día más y disfrutando de todo lo bonito que nos espera. No sé qué nos tenga preparado el futuro, pero me encanta imaginarlo contigo."
+  }
+];
+
+function openLetter(index) {
+
+  const letter = letters[index];
+
+  document.getElementById("modalEmoji").textContent = letter.emoji;
+  document.getElementById("modalTitle").textContent = letter.title;
+  document.getElementById("modalText").textContent = letter.text;
+
+  document.getElementById("letterModal").classList.remove("hidden");
+}
+
+function closeLetter() {
+  document.getElementById("letterModal").classList.add("hidden");
+}
+
+document.getElementById("letterModal").addEventListener("click", function(event) {
+  if (event.target === this) {
+    closeLetter();
+  }
+});
+
+
+/* LAS 100 RAZONES */
+
+const reasons = [
+"Porque haces mis días más bonitos.",
+"Porque tu sonrisa me alegra el corazón.",
+"Porque tienes una forma única de hacerme feliz.",
+"Porque contigo todo se siente diferente.",
+"Porque eres mi persona favorita.",
+"Porque me encanta escuchar tu voz.",
+"Porque tus abrazos se sienten como mi lugar seguro.",
+"Porque haces que cualquier momento sea especial.",
+"Porque me encanta cómo me miras.",
+"Porque tienes una sonrisa que nunca me canso de ver.",
+"Porque me haces sentir amado.",
+"Porque puedo ser yo mismo contigo.",
+"Porque me encanta pasar tiempo a tu lado.",
+"Porque hasta las cosas más simples son bonitas contigo.",
+"Porque eres una persona increíble.",
+"Porque me encanta tu risa.",
+"Porque siempre logras sacarme una sonrisa.",
+"Porque me haces sentir afortunado.",
+"Porque eres hermosa incluso sin darte cuenta.",
+"Porque me encanta cada detalle de ti.",
+"Porque tienes un corazón precioso.",
+"Porque me gusta cómo piensas.",
+"Porque me encanta hablar contigo de cualquier cosa.",
+"Porque eres mi pensamiento favorito.",
+"Porque haces que te extrañe incluso cuando acabamos de despedirnos.",
+"Porque me encanta recibir tus mensajes.",
+"Porque eres mi alegría en los días difíciles.",
+"Porque contigo el tiempo pasa demasiado rápido.",
+"Porque me encanta tomarte de la mano.",
+"Porque tus besos son mis favoritos.",
+"Porque me haces creer en el amor bonito.",
+"Porque quiero compartir mis logros contigo.",
+"Porque quiero estar presente en tus días buenos y malos.",
+"Porque me encanta conocerte cada día más.",
+"Porque tienes una esencia que nadie más tiene.",
+"Porque eres diferente a todas las personas.",
+"Porque me encanta tu cabello.",
+"Porque me encanta tu carita.",
+"Porque hasta tus pequeñas manías me parecen especiales.",
+"Porque me gusta cuidarte.",
+"Porque me importa muchísimo cómo te sientes.",
+"Porque quiero verte cumplir tus sueños.",
+"Porque me encanta hacerte reír.",
+"Porque me gusta consentirte.",
+"Porque contigo puedo imaginar un futuro bonito.",
+"Porque eres alguien con quien quiero crear recuerdos.",
+"Porque me encanta cuando me cuentas tus cosas.",
+"Porque siempre quiero saber cómo estuvo tu día.",
+"Porque me haces sentir que encontré a alguien especial.",
+"Porque me encanta tu forma de abrazarme.",
+"Porque tienes una mirada preciosa.",
+"Porque me gusta cuando eres cariñosa conmigo.",
+"Porque haces que mi corazón se sienta tranquilo.",
+"Porque eres mi casualidad favorita.",
+"Porque me encanta presumir que eres mi novia.",
+"Porque me siento orgulloso de tenerte en mi vida.",
+"Porque me encanta cuando hacemos tonterías juntos.",
+"Porque contigo nunca me aburro.",
+"Porque me gusta aprender cosas de ti.",
+"Porque cada recuerdo contigo tiene un lugar especial.",
+"Porque eres una de las mejores cosas que me han pasado.",
+"Porque me encanta cómo pronuncias ciertas palabras.",
+"Porque me gusta verte feliz.",
+"Porque tu felicidad también me importa.",
+"Porque me haces querer ser una mejor persona.",
+"Porque me encanta cuando me buscas.",
+"Porque me gusta saber que puedo contar contigo.",
+"Porque quiero ser alguien en quien puedas confiar.",
+"Porque me encanta la conexión que tenemos.",
+"Porque haces que un día normal se convierta en uno inolvidable.",
+"Porque me gusta cada versión de ti.",
+"Porque no necesito que seas perfecta para amarte.",
+"Porque amo tus virtudes y también tus pequeñas imperfecciones.",
+"Porque me encanta cuando compartimos nuestras ocurrencias.",
+"Porque eres la primera persona a la que quiero contarle muchas cosas.",
+"Porque me encanta verte emocionada por algo.",
+"Porque tienes una forma muy bonita de querer.",
+"Porque me gusta imaginar todos los lugares que conoceremos juntos.",
+"Porque quiero seguir descubriendo cosas nuevas de ti.",
+"Porque me encanta cuando nos miramos y sonreímos.",
+"Porque haces que los días tengan algo que esperar.",
+"Porque me encanta estar cerquita de ti.",
+"Porque quiero seguir eligiéndote cada día.",
+"Porque me gusta cómo se siente tenerte en mi vida.",
+"Porque me haces sentir que el amor vale la pena.",
+"Porque me encanta nuestra historia.",
+"Porque quiero seguir escribiendo capítulos contigo.",
+"Porque eres bonita por dentro y por fuera.",
+"Porque me encanta la confianza que compartimos.",
+"Porque contigo puedo hablar durante horas.",
+"Porque quiero seguir coleccionando momentos a tu lado.",
+"Porque incluso en la distancia encuentro motivos para pensarte.",
+"Porque me encanta saber que existes.",
+"Porque entre tantas personas, tuve la suerte de encontrarte.",
+"Porque no me canso de enamorarme de ti.",
+"Porque me encanta compartir mi tiempo contigo.",
+"Porque haces que mi mundo sea un poquito más bonito.",
+"Porque me encanta todo lo que somos juntos.",
+"Porque si pudiera volver a elegir, volvería a elegirte.",
+"Porque eres tú, y no necesito ninguna otra razón para amarte. ❤️"
+];
+
+
+/* MOSTRAR LAS 100 RAZONES */
+
+const reasonsList = document.getElementById("reasonsList");
+
+reasons.forEach((reason, index) => {
+
+  const item = document.createElement("div");
+  item.className = "reason-item";
+
+  const number = document.createElement("span");
+  number.textContent = (index + 1) + ".";
+
+  item.appendChild(number);
+  item.appendChild(document.createTextNode(" " + reason));
+
+  reasonsList.appendChild(item);
+
+});
+
+
+/* ABRIR LA ÚLTIMA CARTA */
+
+document.getElementById("openReasons").addEventListener("click", function() {
+
+  const letter = document.getElementById("reasonsLetter");
+
+  letter.classList.remove("hidden");
+
+  this.textContent = "Mi última carta está abierta ❤️";
+  this.disabled = true;
+  this.style.opacity = ".7";
+  this.style.cursor = "default";
+
+  setTimeout(() => {
+    letter.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 100);
+
+});
+
+
+/* CORAZONES FLOTANTES */
+
+function createHeart() {
+
+  if (document.getElementById("world").classList.contains("hidden")) {
+    return;
+  }
+
+  const heart = document.createElement("div");
+
+  heart.className = "floating-heart";
+
+  const hearts = ["♡", "♥", "💗", "💕"];
+  heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (14 + Math.random() * 17) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 10000);
+
+}
+
+setInterval(createHeart, 850);
+
+</script>
+
+</body>
+</html>
